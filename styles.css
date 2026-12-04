@@ -1,0 +1,75 @@
+:root { color-scheme: dark; }
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    background: #141414;
+    color: #f3efe6;
+}
+main { width: min(420px, 92vw); text-align: center;  }
+button {
+    margin-top: 1.6rem;
+    padding: 0.7rem 1.2rem;
+    border: 0;
+    border-radius: 999px;
+    background: #f3efe6;
+    color: #141414;
+    font: inherit;
+    cursor: pointer;
+  }
+#status { 
+    color: #a6a6a6; 
+    min-height: 1.2em;
+}
+#note { 
+    font-size: 4em; 
+    font-weight: 700; 
+    margin: 0; 
+}
+#detail { 
+    color: #a6a6a6; 
+    min-height: 1.2em;
+    font-size: 0.8em; 
+}
+.meter {
+    position: relative;
+    height: 8px;
+    margin: 1.4rem 0 0.4rem;
+    background: #282828;
+    border-radius: 99px;
+    overflow: hidden;
+
+    span {
+        position: absolute;
+        left: 50%;
+        top: -6px;
+        width: 1px;
+        height: 20px;
+        background: #6d675e;
+    }
+}
+#needle {
+    position: absolute;
+    top: -5px;
+    width: 3px;
+    height: 18px;
+    margin-left: -1px;
+    background: #f3efe6;
+    border-radius: 2px;
+    left: 50%;
+}
+#cents {
+    min-height: 1.2em;
+    color: #a6a6a6;
+    font-size: 0.8em;
+}
+#toggle {
+    background: #4caf50;
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
