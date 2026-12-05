@@ -104,7 +104,7 @@ def detect_pitch(buf: np.ndarray, sample_rate: int) -> PitchResult | None:
     exact_lag = chosen + shift
 
     frequency = sample_rate / exact_lag
-
+    print(frequency, b)
     return PitchResult(frequency, b)
 
     # dont do this shouldnt take first peak
@@ -115,22 +115,22 @@ def detect_pitch(buf: np.ndarray, sample_rate: int) -> PitchResult | None:
 
 
 # formula: f(n) = 440 * 2^((n-69)/12) where n is MIDI
-def frequency_to_note(frequency: float) -> int:
+def frequency_to_note(frequency: float) -> NoteInfo:
     midi = 12 * math.log2(frequency/440) + 69
     exact_midi = round(midi)
     note = NOTES[exact_midi % 12]
-    cents = (exact_midi - midi) * 100
+    cents = (midi - exact_midi) * 100
     octave = math.ceil((exact_midi - 24 )/ 12)
 
     # note2 = NOTES[math.ceil(12* math.log2(frequency/440) + 69) % 12]
-
+    print(note)
     return NoteInfo(note, octave, exact_midi, cents)
 
 if __name__ == "__main__":
 
     sr = 48000 
     t = np.arange(4096) / sr
-    x = 0.3 * np.sin(2 * np.pi * 276.23 * t)
+    x = 0.3 * np.sin(2 * np.pi * 82.75 * t)
 
     max_lag = math.ceil(sr / 70)
     window = 2048
